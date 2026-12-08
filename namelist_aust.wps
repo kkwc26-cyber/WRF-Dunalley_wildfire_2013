@@ -1,0 +1,55 @@
+&share
+ wrf_core = 'ARW',
+ max_dom = 4,
+ start_date = '2013-01-03_00:00:00','2013-01-03_00:00:00','2013-01-03_00:00:00','2013-01-03_00:00:00','2013-01-03_00:00:00',
+ end_date  = '2013-01-06_00:00:00','2013-01-06_00:00:00','2013-01-06_00:00:00','2013-01-06_00:00:00','2013-01-06_00:00:00',
+ interval_seconds = 21600,
+ opt_output_from_geogrid_path = './',
+ io_form_geogrid = 2,
+/
+
+&geogrid
+ parent_id         =  1,     1,     2,    3,    3,
+ parent_grid_ratio =  1,     2,     3,    3,    3,
+ i_parent_start    =  1,    89,   181,  178,   77,
+ j_parent_start    =  1,    83,   187,   57,   67,
+ e_we              =  434,  457,  352,  346,  172,
+ e_sn              =  392,  423,  331,  310,  172,
+ geog_data_res     = 'corine_100met+30s', 'corine_100met+30s', 'corine_100met+corine_15s', 'corine_100met+corine_15s',
+ dx = 9000,
+ dy = 9000,
+ map_proj = 'lambert',
+ ref_lat   = -42.787,
+ ref_lon   = 147.612,
+ truelat1  = -42.787,
+ truelat2  = -42.787,
+ stand_lon = 147.612,
+ geog_data_path = '/home/itomasevic/WPS_GEOG',
+ opt_geogrid_tbl_path = './',
+/
+
+&ungrib
+ out_format = 'WPS',
+ prefix = 'FILE',
+/
+
+&metgrid
+ fg_name = 'FILE'
+ io_form_metgrid = 2,
+ opt_metgrid_tbl_path = './'
+ opt_output_from_metgrid_path = './',
+/
+
+&mod_levs
+ press_pa = 201300 , 200100 , 100000 , 
+             95000 ,  90000 , 
+             85000 ,  80000 , 
+             75000 ,  70000 , 
+             65000 ,  60000 , 
+             55000 ,  50000 , 
+             45000 ,  40000 , 
+             35000 ,  30000 , 
+             25000 ,  20000 , 
+             15000 ,  10000 , 
+              5000 ,   1000 ,
+/
